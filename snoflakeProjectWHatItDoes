@@ -1,0 +1,111 @@
+
+* Cortex Sentinel — What We Built
+
+  The Problem It Solves
+
+  Enterprises have massive amounts of data but rely on humans to manually:
+
+  • Monitor dashboards for problems
+  • Investigate why something went wrong
+  • Decide what action to take
+
+  Cortex Sentinel replaces that with an AI that thinks like a human analyst — but autonomously, across multiple business domains, 24/7.
+
+  ────────────────────────────────────────
+
+  How It Works (The 6-Step Reasoning Chain)
+
+  When you trigger an analysis, the AI executes this thinking process on its own:
+
+    Step 1: OBSERVE    → "Let me look at the data statistically"
+    Step 2: ANALYZE    → "Are there anomalies? What's the trend?"
+    Step 3: HYPOTHESIZE → "Why might this be happening?"
+    Step 4: VALIDATE   → "Let me test if my hypothesis holds up"
+    Step 5: CONCLUDE   → "Here's what's actually going on"
+    Step 6: ACT        → "Here's what you should do about it"
+
+  Every step is logged with confidence scores and timing — full transparency into how the AI reached its decision.
+
+  ────────────────────────────────────────
+
+  The Three Domains
+
+  ┌────────────┬──────────────────────────────────────────────────────┬───────────────────────────────────────────────────────────────────┐
+  │ Domain     │ What It Monitors                                     │ Example Finding                                                   │
+  ├────────────┼──────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+  │ Operations │ Order volumes, shipping delays, supplier performance │ "Supplier #47 has 40% late delivery rate — CRITICAL risk"         │
+  ├────────────┼──────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+  │ Finance    │ Revenue trends, discount impact, margin health       │ "Revenue dropped 15% in AUTOMOBILE segment — investigate pricing" │
+  ├────────────┼──────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────────┤
+  │ Customer   │ Churn risk, lifetime value, spending anomalies       │ "886 customers show anomalous spending — potential churn wave"    │
+  └────────────┴──────────────────────────────────────────────────────┴───────────────────────────────────────────────────────────────────┘
+
+  The AI connects signals across domains — e.g., a supplier delay causes shipping anomalies, which causes customer churn.
+
+  ────────────────────────────────────────
+
+  The Technology Stack (All Inside Snowflake)
+
+    ┌────────────────────────────────────────────────────────┐
+    │  STREAMLIT DASHBOARD (User Interface)                   │
+    │  - 6 interactive pages                                  │
+    │  - Real-time charts (Plotly)                           │
+    │  - AI Agent panel with reasoning trace                 │
+    ├────────────────────────────────────────────────────────┤
+    │  PYTHON UDFs (AI Brain)                                │
+    │  - DETECT_ANOMALIES: IsolationForest + Z-Score + IQR  │
+    │  - RECOGNIZE_PATTERNS: Trends, regime changes          │
+    │  - EXECUTE_REASONING_CHAIN: Full 6-step AI reasoning   │
+    ├────────────────────────────────────────────────────────┤
+    │  STORED PROCEDURES (Orchestration)                     │
+    │  - SP_RUN_FULL_ANALYSIS: Master workflow               │
+    │  - SP_ANALYZE_DOMAIN: Per-domain reasoning             │
+    ├────────────────────────────────────────────────────────┤
+    │  ANALYTICAL VIEWS (Data Layer)                         │
+    │  - V_OPERATIONAL_METRICS                               │
+    │  - V_FINANCIAL_KPIS                                    │
+    │  - V_CUSTOMER_INTELLIGENCE                             │
+    │  - V_SUPPLIER_PERFORMANCE                              │
+    │  - V_CROSS_DOMAIN_SIGNALS                              │
+    ├────────────────────────────────────────────────────────┤
+    │  STATE TABLES (Memory)                                 │
+    │  - ANOMALY_HISTORY: Every anomaly ever found           │
+    │  - REASONING_CHAIN: How the AI reached conclusions     │
+    │  - INSIGHT_LOG: Generated business insights            │
+    │  - ACTION_LOG: Recommended actions + status            │
+    │  - WORKFLOW_RUNS: Execution audit trail                │
+    └────────────────────────────────────────────────────────┘
+
+  ────────────────────────────────────────
+
+  What Makes It Special
+
+  1. It reasons, not just queries — It forms hypotheses and validates them, like a data scientist would
+  2. Ensemble ML — Three independent methods vote on anomalies (reduces false alarms)
+  3. Explainable — You can ask "why did you flag this?" and get the full reasoning chain
+  4. Cross-domain — Connects dots between operations, finance, and customers
+  5. Autonomous — Scheduled tasks run analysis without human intervention
+  6. 100% Snowflake-native — No external APIs, servers, or credentials needed
+
+  ────────────────────────────────────────
+
+  Real Output Example
+
+  When we ran CALL SP_RUN_FULL_ANALYSIS('ALL'), it:
+
+  • Analyzed 2,406 daily operational data points
+  • Analyzed 2,406 daily financial data points
+  • Analyzed 99,996 customer records
+  • Detected anomalies across all domains
+  • Formed hypotheses (structural shift in operations, high variability in customer spending)
+  • Validated them with statistical tests
+  • Generated 3 insights with confidence scores
+  • Recommended 4 actions with priority levels (P1–P4)
+  • Completed in 20 seconds
+
+  ────────────────────────────────────────
+
+  One-Line Summary
+
+    An AI analyst that lives inside Snowflake, continuously monitors your enterprise data, detects problems before humans notice, explains why they happened, and tells you exactly what to do — with full audit
+  trail.

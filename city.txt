@@ -1,0 +1,165 @@
+# --- Configuration ---
+KEYWORDS = [
+    # --- AI & Machine Learning ---
+    "AI-powered platform",
+    "custom LLM deployment",
+    "productionize machine learning models",
+    "enterprise AI solution suite",
+    "artificial intelligence infrastructure",
+    "automated workflow automation platform",
+    "proprietary AI models",
+    
+    # --- Snowflake & Data Engineering ---
+    "Snowflake Select Partner",
+    "Snowflake Premier Partner",
+    "modern data stack migration",
+    "cloud data warehouse optimization",
+    "real-time data pipeline architecture",
+    "data orchestration solutions",
+    "ETL pipeline engineering services",
+    
+    # --- Data Analytics & Data Science ---
+    "predictive analytics capabilities",
+    "advanced analytics consulting group",
+    "business intelligence dashboard development",
+    "data governance framework implementation",
+    "turnkey data science team",
+    "fractional data science services",
+    
+    # --- Landing Page Footprints (Bypasses Blog Aggregators) ---
+    "Schedule a Demo",
+    "Book a discovery call",
+    "Talk to an expert",
+    "Request a consultation",
+    "Our platform features"
+]
+
+NUM_RESULTS_PER_QUERY = 20
+OUTPUT_FILE = "apac_tech_startups_data4.xlsx"
+SAVE_INTERVAL = 5
+MAX_ROWS = 10000
+
+# Unified Location Data (Country -> {City: Region/Province})
+RAW_LOCATION_DATA = {
+    # "Japan": {
+    #     "Tokyo": "Tokyo", "Shinjuku": "Tokyo", "Shibuya": "Tokyo", "Yokohama": "Kanagawa", 
+    #     "Kawasaki": "Kanagawa", "Osaka": "Osaka", "Sakai": "Osaka", "Nagoya": "Aichi", 
+    #     "Toyota": "Aichi", "Sapporo": "Hokkaido", "Hakodate": "Hokkaido", "Kyoto": "Kyoto", 
+    #     "Kobe": "Hyogo", "Himeji": "Hyogo", "Fukuoka": "Fukuoka", "Kitakyushu": "Fukuoka", 
+    #     "Hiroshima": "Hiroshima", "Sendai": "Miyagi", "Chiba": "Chiba", "Saitama": "Saitama", 
+    #     "Shizuoka": "Shizuoka", "Nagasaki": "Nagasaki", "Naha": "Okinawa"
+    # },
+    # "South Korea": {
+    #     "Seoul": "Seoul", "Busan": "Busan", "Incheon": "Incheon", "Daegu": "Daegu", 
+    #     "Daejeon": "Daejeon", "Gwangju": "Gwangju", "Ulsan": "Ulsan", "Suwon": "Gyeonggi", 
+    #     "Seongnam": "Gyeonggi", "Goyang": "Gyeonggi", "Yongin": "Gyeonggi", "Bucheon": "Gyeonggi", 
+    #     "Cheongju": "North Chungcheong", "Cheonan": "South Chungcheong", "Jeonju": "North Jeolla", 
+    #     "Pohang": "North Gyeongsang", "Changwon": "South Gyeongsang", "Jeju City": "Jeju", 
+    #     "Seogwipo": "Jeju"
+    # },
+    "Australia": {
+        # "Sydney": "New South Wales", "Newcastle": "New South Wales", "Wollongong": "New South Wales",
+        "Melbourne": "Victoria", "Geelong": "Victoria", "Ballarat": "Victoria",
+        "Brisbane": "Queensland", "Gold Coast": "Queensland", "Cairns": "Queensland", "Townsville": "Queensland",
+        "Perth": "Western Australia", "Fremantle": "Western Australia",
+        "Adelaide": "South Australia", "Hobart": "Tasmania", "Launceston": "Tasmania",
+        "Canberra": "Australian Capital Territory", "Darwin": "Northern Territory", "Alice Springs": "Northern Territory"
+    },
+    "New Zealand": {
+        "Auckland": "Auckland", "Wellington": "Wellington", "Lower Hutt": "Wellington",
+        "Christchurch": "Canterbury", "Hamilton": "Waikato", "Tauranga": "Bay of Plenty",
+        "Napier": "Hawke's Bay", "Hastings": "Hawke's Bay", "Dunedin": "Otago",
+        "Palmerston North": "Manawatu-Whanganui", "Nelson": "Nelson",
+        "Rotorua": "Bay of Plenty", "New Plymouth": "Taranaki", "Whangarei": "Northland"
+    },
+    "Singapore": {
+        "Singapore": "Central Region", "Marina Bay": "Central Region", "Orchard": "Central Region",
+        "Tampines": "East Region", "Changi": "East Region", "Bedok": "East Region",
+        "Woodlands": "North Region", "Yishun": "North Region",
+        "Hougang": "North-East Region", "Punggol": "North-East Region",
+        "Jurong": "West Region", "Clementi": "West Region", "Tuas": "West Region"
+    },
+    "Malaysia": {
+        "Kuala Lumpur": "Kuala Lumpur", "Putrajaya": "Putrajaya",
+        "George Town": "Penang", "Bayan Lepas": "Penang", "Butterworth": "Penang",
+        "Johor Bahru": "Johor", "Batu Pahat": "Johor",
+        "Shah Alam": "Selangor", "Petaling Jaya": "Selangor", "Subang Jaya": "Selangor", "Klang": "Selangor",
+        "Ipoh": "Perak", "Taiping": "Perak",
+        "Malacca City": "Malacca", "Seremban": "Negeri Sembilan",
+        "Kuantan": "Pahang", "Kuala Terengganu": "Terengganu", "Kota Bharu": "Kelantan",
+        "Alor Setar": "Kedah", "Kota Kinabalu": "Sabah", "Sandakan": "Sabah",
+        "Kuching": "Sarawak", "Miri": "Sarawak"
+    },
+    "Thailand": {
+        "Bangkok": "Bangkok", "Chiang Mai": "Chiang Mai", "Chiang Rai": "Chiang Rai",
+        "Phuket": "Phuket", "Patong": "Phuket", "Pattaya": "Chonburi", "Chonburi": "Chonburi",
+        "Hat Yai": "Songkhla", "Songkhla": "Songkhla",
+        "Nakhon Ratchasima": "Nakhon Ratchasima", "Korat": "Nakhon Ratchasima",
+        "Khon Kaen": "Khon Kaen", "Udon Thani": "Udon Thani",
+        "Surat Thani": "Surat Thani", "Koh Samui": "Surat Thani",
+        "Nonthaburi": "Nonthaburi", "Pak Kret": "Nonthaburi",
+        "Hua Hin": "Prachuap Khiri Khan", "Ayutthaya": "Ayutthaya", "Krabi": "Krabi"
+    },
+    "Philippines": {
+        "Manila": "Metro Manila", "Quezon City": "Metro Manila", "Makati": "Metro Manila",
+        "Taguig": "Metro Manila", "Pasig": "Metro Manila", "Pasay": "Metro Manila",
+        "Cebu City": "Cebu", "Mandaue": "Cebu", "Lapu-Lapu": "Cebu",
+        "Davao City": "Davao del Sur", "Bacoor": "Cavite", "Dasmarinas": "Cavite",
+        "Santa Rosa": "Laguna", "Calamba": "Laguna", "Batangas City": "Batangas", "Lipa": "Batangas",
+        "Antipolo": "Rizal", "Malolos": "Bulacan", "Angeles City": "Pampanga", "San Fernando": "Pampanga",
+        "Iloilo City": "Iloilo", "Bacolod": "Negros Occidental", "Baguio": "Benguet", 
+        "Zamboanga City": "Zamboanga del Sur", "Cagayan de Oro": "Misamis Oriental"
+    },
+    "Cambodia": {
+        "Phnom Penh": "Phnom Penh", "Siem Reap": "Siem Reap", "Battambang": "Battambang",
+        "Sihanoukville": "Preah Sihanouk", "Kampong Cham": "Kampong Cham",
+        "Kampot": "Kampot", "Kep": "Kep", "Ta Khmau": "Kandal",
+        "Poipet": "Banteay Meanchey", "Sisophon": "Banteay Meanchey"
+    },
+    "Vietnam": {
+        "Hanoi": "Hanoi", "Ho Chi Minh City": "Ho Chi Minh City", "Saigon": "Ho Chi Minh City",
+        "Da Nang": "Da Nang", "Hai Phong": "Hai Phong", "Can Tho": "Can Tho",
+        "Hoi An": "Quang Nam", "Tam Ky": "Quang Nam", "Nha Trang": "Khanh Hoa", "Cam Ranh": "Khanh Hoa",
+        "Hue": "Thua Thien Hue", "Da Lat": "Lam Dong", "Ha Long": "Quang Ninh", "Bien Hoa": "Dong Nai",
+        "Thu Dau Mot": "Binh Duong", "Di An": "Binh Duong", "Vung Tau": "Ba Ria-Vung Tau", 
+        "Ba Ria": "Ba Ria-Vung Tau", "Sa Pa": "Lao Cai"
+    },
+    "Myanmar": {
+        "Yangon": "Yangon", "Rangoon": "Yangon", "Mandalay": "Mandalay", "Bagan": "Mandalay",
+        "Naypyidaw": "Naypyidaw", "Bago": "Bago", "Taungoo": "Bago",
+        "Taunggyi": "Shan", "Lashio": "Shan", "Pathein": "Ayeyarwady", "Mawlamyine": "Mon",
+        "Monywa": "Sagaing", "Sagaing": "Sagaing", "Magway": "Magway", "Pakokku": "Magway",
+        "Myitkyina": "Kachin", "Hpa-An": "Kayin", "Sittwe": "Rakhine"
+    },
+    "Bangladesh": {
+        "Dhaka": "Dhaka", "Gazipur": "Dhaka", "Narayanganj": "Dhaka", "Faridpur": "Dhaka",
+        "Chittagong": "Chittagong", "Cox's Bazar": "Chittagong", "Comilla": "Chittagong",
+        "Rajshahi": "Rajshahi", "Bogra": "Rajshahi", "Pabna": "Rajshahi",
+        "Khulna": "Khulna", "Jessore": "Khulna", "Kushtia": "Khulna",
+        "Barisal": "Barisal", "Sylhet": "Sylhet", "Rangpur": "Rangpur", "Dinajpur": "Rangpur",
+        "Mymensingh": "Mymensingh", "Jamalpur": "Mymensingh"
+    },
+    "Sri Lanka": {
+        "Colombo": "Western", "Gampaha": "Western", "Negombo": "Western", "Sri Jayawardenepura Kotte": "Western",
+        "Kandy": "Central", "Matale": "Central", "Nuwara Eliya": "Central",
+        "Galle": "Southern", "Matara": "Southern", "Hambantota": "Southern",
+        "Jaffna": "Northern", "Vavuniya": "Northern",
+        "Trincomalee": "Eastern", "Batticaloa": "Eastern",
+        "Kurunegala": "North Western", "Puttalam": "North Western",
+        "Anuradhapura": "North Central", "Polonnaruwa": "North Central",
+        "Badulla": "Uva", "Monaragala": "Uva",
+        "Ratnapura": "Sabaragamuwa", "Kegalle": "Sabaragamuwa"
+    },
+    "Nepal": {
+        "Kathmandu": "Bagmati", "Lalitpur": "Bagmati", "Bhaktapur": "Bagmati", "Hetauda": "Bagmati", "Bharatpur": "Bagmati",
+        "Pokhara": "Gandaki", "Biratnagar": "Koshi", "Dharan": "Koshi", "Itahari": "Koshi",
+        "Janakpur": "Madhesh", "Birgunj": "Madhesh", "Butwal": "Lumbini", "Siddharthanagar": "Lumbini", "Nepalgunj": "Lumbini",
+        "Birendranagar": "Karnali", "Dhangadhi": "Sudurpashchim", "Bhimdatta": "Sudurpashchim"
+    },
+    "Bhutan": {
+        "Thimphu": "Thimphu", "Phuentsholing": "Chukha", "Paro": "Paro", "Punakha": "Punakha",
+        "Gelephu": "Sarpang", "Samdrup Jongkhar": "Samdrup Jongkhar", "Samtse": "Samtse",
+        "Wangdue Phodrang": "Wangdue Phodrang", "Trongsa": "Trongsa", "Jakar": "Bumthang",
+        "Mongar": "Mongar", "Trashigang": "Trashigang"
+    }
+}
